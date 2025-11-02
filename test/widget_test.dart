@@ -1,30 +1,19 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:consumo_api_mvvm/main.dart';
+// troque pelo NOME que está no seu pubspec.yaml
+// se no pubspec tiver "name: consumo_api_mvvm", use essa linha:
+import 'package:catalogo_online/main.dart';
+// alternativa que sempre funciona:  import '../lib/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('App carrega e mostra título e loading', (tester) async {
+    await tester.pumpWidget(const CatalogoOnlineApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Título da AppBar
+    expect(find.text('Catálogo Online'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Primeira tela mostra loading
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 }
